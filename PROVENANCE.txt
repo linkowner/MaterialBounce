@@ -1,0 +1,16 @@
+Material 3 Live 1.3.1 — обновление существующей темы Material 3 Live.
+Дата модификации: 2026-12-19.
+
+База: LiquidBounce Default Theme (CCBlueX), каталог src-theme репозитория
+https://github.com/CCBlueX/LiquidBounce
+Коммит: 43a2a7e8ea6e3ce7a445df907ee12b984e9a4e14
+Copyright (c) 2015–2026 CCBlueX (базовый проект).
+Изменения: оформление меню, ClickGUI и HUD в стиле Material Design 3;
+данное обновление меняет панель Status Pill. Штатная интеграция клиента
+сохранена. Тема не является продуктом CCBlueX, Google или Mojang и не
+заявляет об их одобрении.
+
+Редактируемые исходники этой сборки: SOURCE/. Поставляется без гарантий,
+на условиях GNU General Public License, version 3 (см. LICENSE); исходные
+уведомления и отдельные лицензии сторонних компонентов сохранены.
+Исследованные референсы тем не входят в пакет.

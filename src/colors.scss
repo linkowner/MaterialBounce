@@ -1,0 +1,308 @@
+/* Bridge existing LiquidBounce selectors to Material system roles.
+ * Game-provided item/status colors retain their Minecraft semantics. */
+:root {
+  /* Foundation */
+  --surface-color: var(--md-sys-color-surface);
+  --text-color: var(--md-sys-color-on-surface);
+  --text-dimmed-color: var(--md-sys-color-on-surface-variant);
+
+  --accent-color: var(--md-sys-color-primary);
+  --accent-hover-color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 8%, var(--md-sys-color-primary-container));
+  --accent-subtle-background-color: var(--md-sys-color-secondary-container);
+
+  --success-color: var(--md-sys-color-tertiary);
+  --error-color: var(--md-sys-color-error);
+  --premium-color: var(--md-sys-color-tertiary);
+  --warning-color: var(--md-sys-color-tertiary);
+  --grid-color: var(--md-sys-color-outline-variant);
+
+  /* ClickGUI */
+  --clickgui-base-color: var(--surface-color);
+  --clickgui-text-color: var(--text-color);
+  --clickgui-text-dimmed-color: var(--text-dimmed-color);
+  --clickgui-grid-color: var(--grid-color);
+
+  --clickgui-base-30-color: var(--md-sys-color-surface-container-highest);
+  --clickgui-base-36-color: var(--md-sys-color-surface-container-highest);
+  --clickgui-base-50-color: var(--md-sys-color-surface-container-high);
+  --clickgui-base-60-color: var(--md-sys-color-surface-container-high);
+  --clickgui-base-70-color: var(--md-sys-color-surface-container);
+  --clickgui-base-80-color: var(--md-sys-color-surface-container);
+  --clickgui-base-85-color: var(--md-sys-color-surface-container-low);
+  --clickgui-base-90-color: var(--md-sys-color-surface-container-low);
+
+  --clickgui-description-background-color: var(--clickgui-base-90-color);
+  --clickgui-description-shadow-color: var(--clickgui-base-50-color);
+  --clickgui-description-arrow-color: var(--clickgui-description-background-color);
+
+  --clickgui-overlay-background-color: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+  --clickgui-panel-shadow-color: var(--clickgui-base-50-color);
+  --clickgui-panel-header-background-color: var(--clickgui-base-90-color);
+  --clickgui-panel-header-border-color: var(--accent-color);
+  --clickgui-panel-body-background-color: var(--clickgui-base-80-color);
+  --clickgui-panel-toggle-icon-color: var(--clickgui-text-color);
+
+  --clickgui-module-hover-background-color: var(--clickgui-base-85-color);
+  --clickgui-module-highlight-color: var(--accent-color);
+  --clickgui-module-enabled-color: var(--accent-color);
+  --clickgui-module-settings-background-color: var(--clickgui-base-50-color);
+  --clickgui-module-settings-border-color: var(--accent-color);
+
+  --clickgui-search-background-color: var(--clickgui-base-90-color);
+  --clickgui-search-shadow-color: var(--clickgui-base-50-color);
+  --clickgui-search-border-color: var(--accent-color);
+  --clickgui-search-enabled-color: var(--accent-color);
+  --clickgui-search-alias-color: var(--md-sys-color-on-surface-variant);
+  --clickgui-search-hint-color: var(--md-sys-color-on-surface-variant);
+
+  --clickgui-tabs-background-color: var(--clickgui-base-85-color);
+  --clickgui-tabs-shadow-color: var(--clickgui-base-50-color);
+  --clickgui-tab-hover-background-color: var(--clickgui-base-70-color);
+  --clickgui-tab-active-background-color: var(--accent-subtle-background-color);
+  --clickgui-tab-active-border-color: var(--accent-color);
+
+  --clickgui-input-background-color: var(--clickgui-base-36-color);
+  --clickgui-input-border-color: var(--md-sys-color-outline-variant);
+  --clickgui-button-background-color: var(--md-sys-color-primary-container);
+  --clickgui-button-hover-background-color: var(--accent-hover-color);
+  --clickgui-setting-group-border-color: var(--accent-color);
+  --clickgui-dropdown-trigger-background-color: var(--md-sys-color-primary-container);
+  --clickgui-dropdown-background-color: var(--md-sys-color-surface-container-high);
+  --clickgui-dropdown-border-color: var(--accent-color);
+  --clickgui-dropdown-option-color: var(--clickgui-text-dimmed-color);
+  --clickgui-dropdown-option-hover-color: var(--clickgui-text-color);
+  --clickgui-dropdown-option-selected-color: var(--accent-color);
+  --clickgui-selection-chip-background-color: var(--clickgui-base-30-color);
+  --clickgui-selection-chip-color: var(--clickgui-text-dimmed-color);
+  --clickgui-selection-chip-selected-background-color: var(--md-sys-color-secondary-container);
+  --clickgui-selection-chip-selected-color: var(--md-sys-color-on-secondary-container);
+  --clickgui-selection-chip-remove-background-color: var(--md-sys-color-error-container);
+  --clickgui-selection-chip-remove-color: var(--md-sys-color-on-error-container);
+  --clickgui-switch-track-color: var(--md-sys-color-surface-container-highest);
+  --clickgui-switch-thumb-color: var(--md-sys-color-outline);
+  --clickgui-switch-track-active-color: var(--md-sys-color-primary);
+  --clickgui-switch-thumb-active-color: var(--md-sys-color-on-primary);
+  --clickgui-slider-track-color: var(--md-sys-color-surface-container-highest);
+  --clickgui-slider-handle-color: var(--clickgui-button-background-color);
+  --clickgui-slider-fill-color: var(--clickgui-button-background-color);
+  --clickgui-color-picker-border-color: var(--accent-color);
+  --clickgui-curve-accent-color: var(--accent-color);
+  --clickgui-curve-grid-color: var(--clickgui-grid-color);
+  --clickgui-curve-axis-color: var(--clickgui-text-dimmed-color);
+
+  --clickgui-hud-editor-grid-color: var(--clickgui-grid-color);
+  --clickgui-hud-editor-anchor-zone-border-color: var(--md-sys-color-outline-variant);
+  --clickgui-hud-editor-anchor-zone-background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  --clickgui-hud-editor-anchor-zone-active-border-color: var(--accent-color);
+  --clickgui-hud-editor-anchor-zone-active-background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  --clickgui-hud-editor-anchor-point-color: var(--clickgui-text-dimmed-color);
+  --clickgui-hud-editor-anchor-point-active-color: var(--accent-color);
+  --clickgui-hud-editor-anchor-point-active-ring-color: var(--accent-color);
+  --clickgui-hud-editor-anchor-point-active-shadow-color: transparent;
+  --clickgui-hud-editor-magnetic-guide-color: var(--accent-color);
+  --clickgui-hud-editor-magnetic-guide-shadow-color: transparent;
+  --clickgui-hud-editor-magnetic-reference-background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  --clickgui-hud-editor-draggable-element-outline-color: var(--accent-color);
+  --clickgui-hud-editor-draggable-element-background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  --clickgui-hud-editor-draggable-element-position-outline-color: var(--accent-color);
+  --clickgui-hud-editor-draggable-element-position-background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  --clickgui-hud-editor-component-settings-background-color: var(--clickgui-base-80-color);
+  --clickgui-hud-editor-component-settings-shadow-color: var(--clickgui-base-50-color);
+  --clickgui-hud-editor-drawer-toggle-button-background-color: var(--accent-color);
+  --clickgui-hud-editor-drawer-toggle-button-color: var(--text-color);
+  --clickgui-hud-editor-drawer-background-color: var(--clickgui-base-80-color);
+  --clickgui-hud-editor-drawer-shadow-color: var(--clickgui-base-50-color);
+  --clickgui-hud-editor-drawer-component-background-color: var(--clickgui-base-85-color);
+  --clickgui-hud-editor-drawer-component-border-color: var(--clickgui-base-85-color);
+  --clickgui-hud-editor-drawer-component-hover-background-color: var(--accent-subtle-background-color);
+  --clickgui-hud-editor-drawer-component-hover-border-color: var(--accent-color);
+  --clickgui-hud-editor-drawer-component-name-color: var(--clickgui-text-color);
+  --clickgui-hud-editor-drawer-component-description-color: var(--clickgui-text-dimmed-color);
+
+  /* Menu */
+  --menu-base-color: var(--surface-color);
+  --menu-text-color: var(--text-color);
+  --menu-text-dimmed-color: var(--text-dimmed-color);
+  --menu-error-color: var(--error-color);
+  --menu-account-premium-color: var(--premium-color);
+  --menu-button-loader-color: var(--menu-text-color);
+
+  --menu-base-36-color: var(--md-sys-color-surface-container-highest);
+  --menu-base-50-color: var(--md-sys-color-surface-container-high);
+  --menu-base-68-color: var(--md-sys-color-surface-container);
+  --menu-base-70-color: var(--md-sys-color-surface-container);
+  --menu-base-80-color: var(--md-sys-color-surface-container);
+  --menu-base-90-color: var(--md-sys-color-surface-container-low);
+
+  --menu-search-background-color: var(--menu-base-36-color);
+  --menu-search-border-color: var(--md-sys-color-outline-variant);
+  --menu-button-container-background-color: var(--menu-base-68-color);
+  --menu-option-bar-background-color: var(--menu-base-68-color);
+  --menu-option-bar-divider-color: var(--md-sys-color-outline-variant);
+  --menu-list-background-color: var(--menu-base-68-color);
+  --menu-list-item-background-color: var(--menu-base-36-color);
+  --menu-list-item-hover-background-color: var(--md-sys-color-secondary-container);
+  --menu-list-item-hover-subtitle-color: var(--md-sys-color-on-secondary-container);
+  --menu-list-tag-background-color: var(--menu-base-36-color);
+  --menu-icon-text-button-background-color: var(--menu-base-36-color);
+  --menu-icon-text-button-accent-color: var(--accent-color);
+  --menu-icon-text-button-icon-background-color: var(--accent-color);
+  --menu-title-button-icon-color: var(--menu-text-color);
+  --menu-title-button-icon-hover-color: var(--accent-color);
+  --menu-main-button-background-color: var(--menu-base-68-color);
+  --menu-main-button-accent-color: var(--accent-color);
+  --menu-main-button-icon-background-color: var(--accent-color);
+  --menu-main-button-icon-hover-background-color: var(--menu-text-color);
+  --menu-main-button-icon-foreground-color: var(--md-sys-color-on-primary);
+  --menu-main-button-icon-hover-foreground-color: var(--menu-title-button-icon-hover-color);
+  --menu-main-button-text-color: var(--menu-text-color);
+  --menu-child-button-background-color: var(--md-sys-color-primary-container);
+  --menu-child-button-hover-background-color: var(--menu-text-color);
+  --menu-child-button-icon-color: var(--md-sys-color-on-primary-container);
+  --menu-child-button-icon-hover-color: var(--menu-title-button-icon-hover-color);
+  --menu-child-button-hover-text-color: var(--accent-color);
+  --menu-input-background-color: var(--menu-base-36-color);
+  --menu-input-divider-color: var(--menu-base-color);
+  --menu-input-error-border-color: var(--menu-error-color);
+  --menu-input-icon-background-color: var(--accent-color);
+  --menu-switch-track-color: var(--md-sys-color-surface-container-highest);
+  --menu-switch-thumb-color: var(--md-sys-color-outline);
+  --menu-switch-track-active-color: var(--md-sys-color-primary);
+  --menu-switch-thumb-active-color: var(--md-sys-color-on-primary);
+  --menu-button-background-color: var(--md-sys-color-primary-container);
+  --menu-button-hover-background-color: var(--accent-hover-color);
+  --menu-button-secondary-background-color: var(--menu-base-36-color);
+  --menu-button-secondary-hover-background-color: var(--menu-base-color);
+  --menu-modal-backdrop-color: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+  --menu-modal-background-color: var(--md-sys-color-surface-container-high);
+  --menu-modal-shadow-color: var(--menu-base-50-color);
+  --menu-modal-title-accent-color: var(--accent-color);
+  --menu-modal-close-border-color: var(--menu-text-color);
+  --menu-modal-close-hover-background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  --menu-modal-tab-background-color: var(--menu-base-36-color);
+  --menu-modal-tab-active-border-color: var(--accent-color);
+  --menu-modal-sub-tab-background-color: var(--menu-base-36-color);
+  --menu-modal-sub-tab-active-border-color: var(--accent-color);
+  --menu-select-header-background-color: var(--md-sys-color-primary-container);
+  --menu-select-options-background-color: var(--menu-base-90-color);
+  --menu-wrapped-setting-header-background-color: var(--menu-base-36-color);
+  --menu-wrapped-setting-content-background-color: var(--menu-base-90-color);
+  --menu-header-notification-background-color: var(--menu-base-68-color);
+  --menu-header-notification-icon-background-color: var(--accent-color);
+  --menu-header-notification-icon-error-background-color: var(--menu-error-color);
+  --menu-account-header-background-color: var(--menu-base-68-color);
+  --menu-account-switcher-background-color: var(--menu-base-90-color);
+  --menu-account-search-background-color: var(--menu-base-36-color);
+  --menu-account-search-border-color: var(--md-sys-color-outline-variant);
+
+  /* HUD */
+  --tabgui-base-color: var(--surface-color);
+  --tabgui-text-color: var(--text-color);
+  --tabgui-text-dimmed-color: var(--text-dimmed-color);
+  --tabgui-base-36-color: var(--md-sys-color-surface-container-highest);
+  --tabgui-base-50-color: var(--md-sys-color-surface-container-high);
+  --tabgui-base-68-color: var(--md-sys-color-surface-container);
+  --tabgui-icon-background-color: var(--tabgui-base-68-color);
+  --tabgui-category-background-color: var(--tabgui-base-50-color);
+  --tabgui-category-active-background-color: var(--md-sys-color-secondary-container);
+  --tabgui-module-selected-background-color: var(--tabgui-base-36-color);
+  --tabgui-modules-background-color: var(--tabgui-base-50-color);
+
+  --arraylist-base-color: var(--surface-color);
+  --arraylist-text-color: var(--text-color);
+  --arraylist-tag-color: var(--md-sys-color-on-surface-variant);
+  --arraylist-background-color: var(--md-sys-color-surface-container);
+  --arraylist-border-color: var(--accent-color);
+
+  --targethud-base-color: var(--surface-color);
+  --targethud-text-color: var(--text-color);
+  --targethud-text-dimmed-color: var(--text-dimmed-color);
+  --targethud-base-30-color: var(--md-sys-color-surface-container-highest);
+  --targethud-base-68-color: var(--md-sys-color-surface-container);
+  --targethud-background-color: var(--targethud-base-68-color);
+  --targethud-armor-point-background-color: var(--targethud-base-30-color);
+  --targethud-armor-point-active-color: var(--accent-color);
+  --targethud-health-progress-color: var(--hotbar-health-color);
+
+  --blockcounter-base-color: var(--surface-color);
+  --blockcounter-background-color: var(--md-sys-color-surface-container);
+
+  --hotbar-base-color: var(--surface-color);
+  --hotbar-text-color: var(--text-color);
+  --hotbar-base-68-color: var(--md-sys-color-surface-container);
+  --hotbar-armor-color: #49ead6;
+  --hotbar-air-color: #aac1e3;
+  --hotbar-absorption-color: #d4af37;
+  --hotbar-experience-color: #88c657;
+  --hotbar-health-color: #fc4130;
+  --hotbar-hunger-color: #b88458;
+  --hotbar-status-background-color: var(--hotbar-base-68-color);
+  --hotbar-slot-background-color: var(--hotbar-base-68-color);
+  --hotbar-slot-border-color: var(--accent-color);
+  --hotbar-item-name-background-color: var(--hotbar-base-68-color);
+
+  --scoreboard-base-color: var(--surface-color);
+  --scoreboard-base-50-color: var(--md-sys-color-surface-container-high);
+  --scoreboard-base-68-color: var(--md-sys-color-surface-container);
+  --scoreboard-header-background-color: var(--scoreboard-base-68-color);
+  --scoreboard-body-background-color: var(--scoreboard-base-50-color);
+
+  --keystrokes-base-color: var(--surface-color);
+  --keystrokes-text-color: var(--text-color);
+  --keystrokes-background-color: var(--md-sys-color-surface-container);
+  --keystrokes-active-color: var(--md-sys-color-secondary-container);
+
+  --item-damage-base-color: var(--surface-color);
+  --item-damage-background-color: var(--md-sys-color-surface-container);
+  --item-enchant-glow-start-color: rgba(112, 48, 160, 0.8);
+  --item-enchant-glow-end-color: rgba(255, 105, 180, 0);
+  --item-count-shadow-color: var(--md-sys-color-shadow);
+  --inventory-background-color: var(--md-sys-color-surface-container);
+
+  --keybinds-base-color: var(--surface-color);
+  --keybinds-text-color: var(--text-color);
+  --keybinds-enabled-color: var(--success-color);
+  --keybinds-base-68-color: var(--md-sys-color-surface-container);
+  --keybinds-text-muted-color: var(--md-sys-color-on-surface-variant);
+  --keybinds-background-color: var(--keybinds-base-68-color);
+  --keybinds-header-background-color: var(--scoreboard-base-50-color);
+  --keybinds-accent-color: var(--accent-color);
+
+  --effects-amplifier-color: var(--error-color);
+  --effects-name-color: var(--text-color);
+  --effects-background-color: var(--md-sys-color-surface-container);
+  --effects-duration-color: var(--text-color);
+
+  --notification-background-color: var(--md-sys-color-surface-container);
+  --notification-success-color: var(--success-color);
+  --notification-error-color: var(--error-color);
+  --notification-info-color: var(--accent-color);
+  --notification-toggle-knob-color: var(--text-color);
+  --notification-title-color: var(--text-color);
+  --notification-message-color: var(--text-dimmed-color);
+
+  /* Special visuals */
+  --tooltip-background-color: var(--md-sys-color-inverse-surface);
+  --tooltip-text-color: var(--md-sys-color-inverse-on-surface);
+
+  --animated-logo-banner-start-color: var(--md-sys-color-primary);
+  --animated-logo-banner-middle-color: var(--md-sys-color-primary);
+  --animated-logo-banner-end-color: var(--md-sys-color-primary);
+  --animated-logo-text-start-color: var(--md-sys-color-on-primary);
+  --animated-logo-text-middle-color: var(--md-sys-color-on-primary);
+  --animated-logo-text-end-color: var(--md-sys-color-on-primary);
+  --animated-logo-foreground-color: var(--md-sys-color-on-surface);
+  --animated-logo-divider-color: var(--text-color);
+  --animated-logo-anniversary-highlight-color: var(--warning-color);
+  --animated-logo-glow-primary-color: transparent;
+  --animated-logo-glow-secondary-color: transparent;
+
+  --confetti-color-1: var(--md-sys-color-primary);
+  --confetti-color-2: var(--md-sys-color-tertiary);
+  --confetti-color-3: var(--md-sys-color-secondary);
+  --confetti-color-4: var(--md-sys-color-primary-container);
+  --confetti-color-5: var(--md-sys-color-on-surface);
+  --confetti-color-6: var(--md-sys-color-secondary-container);
+  --confetti-color-7: var(--md-sys-color-tertiary-container);
+  --confetti-shadow-color: transparent;
+}

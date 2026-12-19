@@ -1,0 +1,48 @@
+/* Google Material Web 2.5.0: tokens/versions/latest/sass (_md-comp-list, -search-bar, -slider, -plain-tooltip, -switch, -primary-navigation-tab, -filled-tonal-button).
+ * The native category icons, drag persistence, picker widgets and all client calls remain those of the matched client. */
+.tabbed-clickgui {
+ --m3-decel: var(--md-sys-motion-easing-emphasized-decelerate,cubic-bezier(.05,.7,.1,1));
+ --m3-hover: color-mix(in srgb,currentColor 8%,transparent);
+ --clickgui-grid-color:color-mix(in srgb,var(--md-sys-color-outline) 16%,transparent);
+ --clickgui-overlay-background-color:color-mix(in srgb,var(--md-sys-color-scrim) 32%,transparent);
+ --clickgui-text-color:var(--md-sys-color-on-surface);
+ --clickgui-text-dimmed-color:var(--md-sys-color-on-surface-variant);
+ --clickgui-module-settings-background-color:var(--md-sys-color-surface-container-low);
+ --clickgui-setting-group-border-color:var(--md-sys-color-outline-variant);
+ --clickgui-input-background-color:var(--md-sys-color-surface-container-highest);
+ --clickgui-input-border-color:var(--md-sys-color-outline);
+ --clickgui-selection-chip-background-color:var(--md-sys-color-surface-container-low);
+ --clickgui-selection-chip-color:var(--md-sys-color-on-surface-variant);
+ --clickgui-selection-chip-selected-background-color:var(--md-sys-color-secondary-container);
+ --clickgui-selection-chip-selected-color:var(--md-sys-color-on-secondary-container);
+ --clickgui-button-background-color:var(--md-sys-color-secondary-container);
+ --clickgui-button-hover-background-color:color-mix(in srgb,var(--md-sys-color-on-secondary-container) 8%,var(--md-sys-color-secondary-container));
+ --clickgui-dropdown-trigger-background-color:var(--md-sys-color-surface-container-highest);
+ --clickgui-hud-editor-component-settings-background-color:var(--md-sys-color-surface-container-high);
+ --clickgui-hud-editor-grid-color:color-mix(in srgb,var(--md-sys-color-outline) 16%,transparent);
+ --clickgui-hud-editor-anchor-zone-border-color:var(--md-sys-color-outline-variant);
+ --clickgui-hud-editor-anchor-zone-active-border-color:var(--md-sys-color-primary);
+ --clickgui-hud-editor-anchor-point-active-color:var(--md-sys-color-primary);
+ --clickgui-hud-editor-anchor-point-active-ring-color:var(--md-sys-color-primary);
+ --clickgui-hud-editor-anchor-point-active-shadow-color:transparent;
+ --clickgui-hud-editor-magnetic-guide-color:var(--md-sys-color-primary);
+ --clickgui-hud-editor-magnetic-guide-shadow-color:transparent;
+ font-family:var(--md-ref-typeface-plain,Roboto,sans-serif);
+}
+.tabbed-clickgui :where(button, input, [tabindex], [contenteditable=true]):focus-visible,
+.options .option:focus-visible { outline:3px solid var(--md-sys-color-secondary); outline-offset:-3px; }
+.tabbed-clickgui .settings input:not([type=checkbox]),
+.tabbed-clickgui .list-item-list .search-input { font:var(--md-sys-typescale-body-lg); }
+.tabbed-clickgui .setting-button { min-height:40px; border-radius:var(--md-sys-shape-corner-full,9999px); font:var(--md-sys-typescale-label-lg,500 14px/20px Roboto,sans-serif);
+ color:var(--md-sys-color-on-secondary-container); }
+.tabbed-clickgui .setting .arrow { min-width:32px;min-height:32px; }
+.tabbed-clickgui .setting .arrow::after { right:8px; }
+.tabbed-clickgui .setting .value:where(input) { min-height:40px; padding-inline:12px; border-radius:4px 4px 0 0; }
+.tabbed-clickgui .setting .noUi-target { height:16px; margin:18px 4px; background:var(--md-sys-color-secondary-container); border-radius:8px; }
+.tabbed-clickgui .setting .noUi-connects { border-radius:8px; }
+.tabbed-clickgui .setting .noUi-connect { background:var(--md-sys-color-primary); }
+.tabbed-clickgui .setting .noUi-handle { top:-14px; right:-2px; transform:none; width:4px!important; height:44px!important; border:0;border-radius:2px; background:var(--md-sys-color-primary); box-shadow:0 0 0 3px var(--md-sys-color-surface-container-low); }
+.tabbed-clickgui .setting .noUi-touch-area { position:absolute; inset:0 -16px; width:auto; }
+@media(prefers-reduced-motion:reduce) {
+ .tabbed-clickgui *, .tabbed-clickgui *::before,.tabbed-clickgui *::after { transition-duration:0s!important; animation-duration:0s!important; scroll-behavior:auto!important; }
+}

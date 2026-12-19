@@ -1,0 +1,37 @@
+{
+  "name": "StatusPill",
+  "description": "Displays selected player and client measurements in a compact status pill.",
+  "enabled": false,
+  "singleton": true,
+  "alignment": {
+    "horizontalAlignment": "CenterTranslated",
+    "horizontalOffset": 0,
+    "verticalAlignment": "Top",
+    "verticalOffset": 12
+  },
+  "values": [
+    {
+      "type": "MULTI_CHOOSE",
+      "name": "Metrics",
+      "value": [
+        "Ping",
+        "Speed",
+        "FPS"
+      ],
+      "choices": [
+        "Ping",
+        "Speed",
+        "FPS",
+        "Coordinates",
+        "Altitude",
+        "Direction",
+        "Health",
+        "Hunger",
+        "Armor",
+        "XP Level",
+        "Local Time"
+      ],
+      "canBeNone": true
+    }
+  ]
+}

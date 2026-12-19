@@ -1,0 +1,4 @@
+@jhubbardsf/svelte-sortablejs 1.1.0 (upstream author: Josh Hubbard)
+The npm package metadata declares the MIT license. No separate license file is included upstream.
+Source: https://github.com/jhubbardsf/svelte-sortablejs
+License text: https://spdx.org/licenses/MIT.html

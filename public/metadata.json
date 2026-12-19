@@ -1,0 +1,73 @@
+{
+  "id": "material3-live",
+  "name": "Material 3 Live",
+  "version": "1.3.1",
+  "authors": [
+    "CCBlueX",
+    "Material 3 theme adaptation"
+  ],
+  "splash": {
+    "animation": "splash/animation.json",
+    "background": "#141218",
+    "text": "#e6e0e9",
+    "accent": "#d0bcff"
+  },
+  "colors": {
+    "Accent": "#D0BCFF",
+    "Tint": "#141218"
+  },
+  "screens": [
+    "clickgui",
+    "title",
+    "proxymanager",
+    "multiplayer",
+    "altmanager",
+    "customize",
+    "singleplayer"
+  ],
+  "overlays": [
+    "basicmenu",
+    "hud",
+    "inventory",
+    "container",
+    "connecting",
+    "disconnected",
+    "browser"
+  ],
+  "components": [
+    "Watermark",
+    "TabGui",
+    "ArrayList",
+    "Notifications",
+    "Hotbar",
+    "Scoreboard",
+    "ArmorItems",
+    "InventoryStatistics",
+    "Inventory",
+    "CraftingInventory",
+    "EnderChestInventory",
+    "TargetHud",
+    "BlockCounter",
+    "Effects",
+    "Keystrokes",
+    "Taco",
+    "Image",
+    "Text",
+    "KeyBinds",
+    "ClosedCaptions",
+    "StatusPill"
+  ],
+  "fonts": [
+    "RobotoFlex.ttf"
+  ],
+  "nativeFont": "Roboto Flex",
+  "backgrounds": [
+    {
+      "name": "background",
+      "types": [
+        "png"
+      ]
+    }
+  ],
+  "values": []
+}

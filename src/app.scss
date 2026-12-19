@@ -1,0 +1,50 @@
+@use "colors.scss";
+
+@font-face {
+    font-family: "Roboto Flex";
+    src: url("/fonts/RobotoFlex.ttf") format("truetype");
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+}
+/* The stock text components sometimes request Inter by name. Adapt their font
+   family locally rather than modifying the behavior of any setting or screen. */
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/RobotoFlex.ttf") format("truetype");
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Material Symbols";
+    src: url("/fonts/MaterialSymbolsOutlined.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+/* Preserve Material shadow-host padding. Reset native layout elements only. */
+* { box-sizing: border-box; }
+:where(html, body, main, nav, header, footer, section, article, aside, div, span,
+       p, h1, h2, h3, h4, h5, h6, ul, ol, li, figure, dl, dt, dd, form, fieldset, legend) { margin: 0; padding: 0; }
+:root { color-scheme: normal; }
+html, body, #app { background: transparent; }
+body {
+    font-family: var(--md-ref-typeface-plain);
+    color: var(--md-sys-color-on-surface);
+    user-select: none;
+    overflow: hidden;
+}
+input, textarea, select, button { font-family: var(--md-ref-typeface-plain); }
+input, textarea { user-select: text; }
+.md-icon { font-feature-settings: 'liga'; letter-spacing: normal; white-space: nowrap; overflow-wrap: normal; line-height: 1; text-transform: none; direction: ltr; }
+/* Material Web focus-ring-outer: the nonanimated resting state. */
+:focus-visible { outline: 3px solid var(--md-sys-color-secondary) !important; outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+::selection { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+::-webkit-scrollbar { width: var(--md-sys-space-100); height: var(--md-sys-space-100); }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--md-sys-color-outline); border-radius: var(--md-sys-shape-corner-sm); }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
