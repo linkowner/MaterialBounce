@@ -1,0 +1,35 @@
+name: Publish MaterialBounce to LiquidBounce
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'linkowner/MaterialBounce' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download and verify release ZIP
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location \
+            -o MaterialBounce-1.3.1.zip \
+            https://github.com/linkowner/MaterialBounce/releases/download/v1.3.1/MaterialBounce-1.3.1.zip
+          echo "cee749c1f423c3f5b2934f11af178431dcb25b4ae1e4aa18803bf10024094e10  MaterialBounce-1.3.1.zip" | sha256sum --check
+
+      - name: Submit version 1.3.1
+        shell: bash
+        env:
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+        run: |
+          : "${API_TOKEN:?Repository secret API_TOKEN is missing}"
+          curl --fail --silent --show-error \
+            --output /dev/null --write-out 'Marketplace HTTP %{http_code}\n' \
+            -X POST 'https://api.liquidbounce.net/api/v3/marketplace/969/revisions' \
+            -H "Authorization: Bearer ${API_TOKEN}" \
+            -F "file=@${RUNNER_TEMP}/MaterialBounce-1.3.1.zip" \
+            --form-string 'version=1.3.1' \
+            --form-string 'changelog=Initial MaterialBounce release'
